@@ -17,8 +17,8 @@ include $(THEOS_MAKE_PATH)/tweak.mk
 before-all::
 	$(ECHO_NOTHING)if command -v go >/dev/null 2>&1; then \
 		go run scripts/generate_changelog_header.go; \
-	elif [ ! -f sources/Changelog.h ]; then \
-		printf '%s\n' '#define GONERINO_CHANGELOG @""' > sources/Changelog.h; \
+	elif [ ! -f headers/ChangelogData.h ]; then \
+		printf '%s\n' '#define GONERINO_CHANGELOG @""' > headers/ChangelogData.h; \
 	fi$(ECHO_END)
 
 before-stage::
