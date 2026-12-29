@@ -15,7 +15,11 @@ $(TWEAK_NAME)_CFLAGS = -fobjc-arc -DPACKAGE_VERSION='@"$(shell grep '^Version:' 
 include $(THEOS_MAKE_PATH)/tweak.mk
 
 before-all::
-	$(ECHO_NOTHING)go run scripts/generate_changelog_header.go$(ECHO_END)
+	$(ECHO_NOTHING)if command -v go >/dev/null 2>&1; then \
+		go run scripts/generate_changelog_header.go; \
+	elif [ ! -f sources/Changelog.h ]; then \
+		printf '%s\n' '#define GONERINO_CHANGELOG @""' > sources/Changelog.h; \
+	fi$(ECHO_END)
 
 before-stage::
 	$(ECHO_NOTHING)find . -name ".DS_Store" -type f -delete$(ECHO_END)
